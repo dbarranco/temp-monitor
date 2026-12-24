@@ -6,8 +6,8 @@ A read-only Windows tray app for [Fan Control](https://getfancontrol.com/). Reco
 
 1. Use 64-bit Windows 10 or 11 with .NET Framework 4.8. Start Fan Control and install the [FanControl.MCP plugin](https://github.com/huelsevoort/fancontrol-mcp) using its setup instructions. Fan Control alone does not provide the required endpoint.
 2. Keep the plugin on loopback. The app expects an unauthenticated local JSON endpoint at `http://127.0.0.1:48620/mcp`. Write access is unnecessary. Keep it disabled where possible. Do not expose the port to your network or disable authentication on a shared machine.
-3. Download the source ZIP, extract it, and run `build.cmd` from the extracted directory. The script uses the Windows .NET Framework compiler, builds the app and runs the offline tests. No NuGet packages are needed.
-4. Open `bin\TempMonitor.exe`. Look for **Recording** and a sensor count in the status bar. Each launch starts a new session.
+3. Download [TempMonitor-Windows.zip](https://github.com/dbarranco/temp-monitor/releases/latest/download/TempMonitor-Windows.zip), extract it to a folder you own, and open **TempMonitor.exe**. This portable build is unsigned.
+4. Look for **Recording** and a sensor count in the status bar. Each launch starts a new session.
 
 For a different loopback port, set the environment variable `TEMP_MONITOR_PORT` before starting the app. Invalid values fall back to 48620.
 
@@ -37,7 +37,3 @@ With the plugin running, run `bin\TempMonitor.exe --validate` and check for a fr
 Independent project. Fan Control and its plugin are separate dependencies distributed under their own terms.
 
 [MIT license](LICENSE)
-
-## Optional GitHub Actions build
-
-Move `windows-ci.yml.example` to `.github/workflows/windows.yml` to enable builds on Windows runners. The workflow runs the same offline tests and uploads the executable as an artifact.
